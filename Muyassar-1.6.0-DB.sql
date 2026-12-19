@@ -1,6 +1,6 @@
 -- ===========================================================================
 -- Muyassar · set up the NEW project from nothing
---   project: https://rdymmrhqxvuipvgjavkb.supabase.co
+--   project: https://nbauzubmobbnikqnkiql.supabase.co
 --
 -- Paste this whole file into the Supabase SQL editor of the NEW project and
 -- press Run once. Expect "Success. No rows returned."

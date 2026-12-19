@@ -47,7 +47,7 @@ by `python3 publish.py` — check it there before you deploy.
 
 | Project | Ref | Contains |
 |---|---|---|
-| **current — the app points here** | `rdymmrhqxvuipvgjavkb` | set up with `supabase/setup-new-project.sql` |
+| **current — the app points here** | `nbauzubmobbnikqnkiql` | set up with `supabase/setup-new-project.sql` |
 | previous live service | `xtqnnvylpjhfsfshuzhc` | the pilot data: riders, bookings, settings |
 | spare | `jxpyrreqczlqluachzjc` | empty |
 

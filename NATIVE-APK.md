@@ -97,7 +97,7 @@ live in B, and offers arrived with 1.6.0.
 ## One consequence worth stating plainly
 
 **Once the APK is installed, the Cloudflare URL stops being the customer's door.** The app talks
-straight to `rdymmrhqxvuipvgjavkb.supabase.co`. The web URL keeps its real job — **dispatch on a
+straight to `nbauzubmobbnikqnkiql.supabase.co`. The web URL keeps its real job — **dispatch on a
 desktop** (`/admin`) and an install-free fallback for anyone who refuses to install.
 
 So the launch order becomes: apply `Muyassar-1.6.0-DB.sql` → build the APK → install it on Maqsood's,
