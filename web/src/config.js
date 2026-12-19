@@ -18,7 +18,7 @@
                projects where phone sign-in is disabled.
    =========================================================================== */
 window.MUYASSAR_SUPABASE = {
-  url: "https://rdymmrhqxvuipvgjavkb.supabase.co",
-  anonKey: "sb_publishable_l_uX62rQoQsKcb45FXkcVA_lmMnF1Ft",
+  url: "https://nbauzubmobbnikqnkiql.supabase.co",
+  anonKey: "sb_publishable_eBu8QF7gAWlW4BQjjLZ_zg_xEjcGDgS",
   auth: "email",
 };
