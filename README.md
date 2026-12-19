@@ -106,7 +106,7 @@ python3 tests/browser.py                   # 14 checks, offline demo
 
 All three pass on every change. They run without a Supabase project and without
 network access to one.
-
+working fine
 ---
 
 ## Two rules that keep this safe
