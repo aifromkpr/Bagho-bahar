@@ -1,4 +1,4 @@
-"""Build the single portable HTML file with Python 3. No external packages.
+""""Build the single portable HTML file with Python 3. No external packages.
 
 Profiles:
 
@@ -31,21 +31,25 @@ def text(name):
     return (BASE / name).read_text(encoding="utf-8")
 
 
-css = "\n".join(text("src/" + n) for n in ("style.css", "command.css", "spot.css", "online.css"))
+# Keep the professional visual layer last so it can safely override both
+# customer/rider and dispatch styles without changing application behaviour.
+css = "\\n".join(text("src/" + n) for n in (
+    "style.css", "command.css", "spot.css", "online.css", "professional.css"
+))
 APP_JS = ("map.js", "maps-api.js", "command.js", "spot.js", "app.js")
 
 if PROFILE == "supabase":
     # The Supabase client library ships inline so the file works from a phone,
     # from an APK asset bundle, or double-clicked from a downloads folder.
     # split.js is additive: it only runs in the live build.
-    js = "\n".join(
+    js = "\\n".join(
         [text("vendor/supabase.js")]
         + [text("src/" + n) for n in APP_JS]
         + [text("src/config.js"), text("src/supabase.js"), text("src/split.js")]
     )
     OUTPUTS = (("index.supabase.html", "users"), ("admin.supabase.html", "admin"))
 else:
-    js = "\n".join(text("src/" + n) for n in APP_JS + ("online.js",))
+    js = "\\n".join(text("src/" + n) for n in APP_JS + ("online.js",))
     OUTPUTS = (("index.html", "all"),)
 
 icons = json.loads(text("assets/icons.json"))
@@ -54,7 +58,7 @@ for n in ("bike", "car", "rickshaw", "font", "admin", "driver", "sunset"):
     ext, mime = ("woff2", "font/woff2") if n == "font" else ("webp", "image/webp")
     data = base64.b64encode((BASE / "assets" / f"{n}.{ext}").read_bytes()).decode()
     assets[n] = "data:" + mime + ";base64," + data
-licenses = text("assets/Lucide-LICENSE.txt") + "\n" + text("assets/OFL.txt")
+licenses = text("assets/Lucide-LICENSE.txt") + "\\n" + text("assets/OFL.txt")
 
 
 def assemble(surface):
@@ -69,7 +73,7 @@ def assemble(surface):
         # the dispatch board installs as its own app, not as the customer app
         s = s.replace('<link rel="manifest" href="/manifest.webmanifest">',
                       '<link rel="manifest" href="/dispatch.webmanifest">', 1)
-    s = s.replace("</head>", "<!-- " + licenses.replace("--", "—") + " -->\n</head>")
+    s = s.replace("</head>", "<!-- " + licenses.replace("--", "—") + " -->\\n</head>")
     return s
 
 
