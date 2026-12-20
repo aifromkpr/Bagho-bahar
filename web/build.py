@@ -31,7 +31,11 @@ def text(name):
     return (BASE / name).read_text(encoding="utf-8")
 
 
-css = "\n".join(text("src/" + n) for n in ("style.css", "command.css", "spot.css", "online.css"))
+# Keep the professional visual layer last so it can safely override both
+# customer/rider and dispatch styles without changing application behaviour.
+css = "\n".join(text("src/" + n) for n in (
+    "style.css", "command.css", "spot.css", "online.css", "professional.css"
+))
 APP_JS = ("map.js", "maps-api.js", "command.js", "spot.js", "app.js")
 
 if PROFILE == "supabase":
@@ -41,7 +45,7 @@ if PROFILE == "supabase":
     js = "\n".join(
         [text("vendor/supabase.js")]
         + [text("src/" + n) for n in APP_JS]
-        + [text("src/config.js"), text("src/supabase.js"), text("src/split.js")]
+        + [text("src/" + n) for n in ("config.js", "supabase.js", "split.js")]
     )
     OUTPUTS = (("index.supabase.html", "users"), ("admin.supabase.html", "admin"))
 else:
@@ -66,7 +70,7 @@ def assemble(surface):
         s = s.replace("@" + n + "@", data)
     s = s.replace("@surface@", surface)
     if surface == "admin":
-        # the dispatch board installs as its own app, not as the customer app
+        # the dispatch board installs as its own app
         s = s.replace('<link rel="manifest" href="/manifest.webmanifest">',
                       '<link rel="manifest" href="/dispatch.webmanifest">', 1)
     s = s.replace("</head>", "<!-- " + licenses.replace("--", "—") + " -->\n</head>")

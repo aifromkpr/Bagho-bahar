@@ -1,11 +1,12 @@
 {
   "name": "muyassar-app",
   "private": true,
-  "description": "Muyassar \u2014 rides and parcels, Rahim Yar Khan. Static app served by Cloudflare Workers.",
+  "description": "Muyassar — rides and parcels, Rahim Yar Khan. Static app served by Cloudflare Workers.",
   "scripts": {
     "publish:site": "python3 publish.py",
     "test:db": "cd supabase && npm test",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "build": "python3 publish.py"
   },
   "devDependencies": {
     "wrangler": "^4.42.0"

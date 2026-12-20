@@ -26,12 +26,11 @@ Cloudflare Pages (or Workers with static assets), connected to this repository:
 | Setting | Value |
 |---|---|
 | Framework preset | **None** |
-| Build command | *leave empty* |
+| Build command | `npm run build` |
 | Build output directory | `public` |
 | Node version | *irrelevant — no build step runs* |
 
-That is all. `public/` already contains the built files, so every push goes live
-as-is with no build minutes.
+The build command runs `python3 publish.py`, regenerating `public/` from `web/src/` before Wrangler deploys the static assets configured in `wrangler.jsonc`.
 
 | Address | Who it is for |
 |---|---|
