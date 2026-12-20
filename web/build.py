@@ -1,4 +1,4 @@
-""""Build the single portable HTML file with Python 3. No external packages.
+"""Build the single portable HTML file with Python 3. No external packages.
 
 Profiles:
 
@@ -45,7 +45,7 @@ if PROFILE == "supabase":
     js = "\\n".join(
         [text("vendor/supabase.js")]
         + [text("src/" + n) for n in APP_JS]
-        + [text("src/config.js"), text("src/supabase.js"), text("src/split.js")]
+        + [text("src/" + n) for n in ("config.js", "supabase.js", "split.js")]
     )
     OUTPUTS = (("index.supabase.html", "users"), ("admin.supabase.html", "admin"))
 else:
@@ -70,7 +70,7 @@ def assemble(surface):
         s = s.replace("@" + n + "@", data)
     s = s.replace("@surface@", surface)
     if surface == "admin":
-        # the dispatch board installs as its own app, not as the customer app
+        # the dispatch board installs as its own app
         s = s.replace('<link rel="manifest" href="/manifest.webmanifest">',
                       '<link rel="manifest" href="/dispatch.webmanifest">', 1)
     s = s.replace("</head>", "<!-- " + licenses.replace("--", "—") + " -->\\n</head>")
